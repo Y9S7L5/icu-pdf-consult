@@ -1,0 +1,14 @@
+server:
+  port: 9003
+
+spring:
+  data:
+    mongodb:
+      # SmartCare 库（真实连接）
+      host: 192.168.100.14
+      port: 32121
+      database: SmartCare
+      username: dxm
+      password: DB@dmin
+
+version: '开发测试内部版本'

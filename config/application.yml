@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: pdf-consult
+  profiles:
+    active: dev
+
+# 系统类型：BS 基线版（SmartCare）
+#systemType: 'cs-old'
+#systemType: 'cs-baseline'
+systemType: 'bs-baseline'
+
+# 归档 PDF 的 GridFS 文件桶名称：CS 默认 formPDF，BS 默认 pdf
+gridFsBucket: 'pdf'
+#gridFsBucket: 'formPDF'
+
+# ============================================================
+# 评分表归档调阅（score-form「打印即归档」）
+#   数据源：SmartCare 库 customScoreArchive 集合 + 磁盘 PDF（archiveDir）
+#   form-codes 中的 formCode 走该分支；其余仍走 uploadPDFRecord/GridFS
+# ============================================================
+score-archive:
+  enabled: true
+  # 走评分表归档调阅的 formCode 清单（score-form 表单，走 customScoreArchive 分支）
+  form-codes:
+    - form_20261124150745_3d80
+    - form_20261124173543_cc1d
+    - form_20261124180033_21f8
+    - form_20261125093759_2d43
+    - form_20261130101725_b7de
+  # score-form 服务地址（归档 PDF 不在本机磁盘时回退 HTTP 取件）
+  base-url: http://192.168.100.15:8093

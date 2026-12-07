@@ -1,0 +1,9 @@
+{
+  "evn": "dev",
+  "dev": {
+    "BASE_API": "http://localhost:9003"
+  },
+  "prod": {
+    "BASE_API": "http://168.168.168.51:60000"
+  }
+}
